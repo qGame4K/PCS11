@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibraryApp.Views.MainWindow"
+        x:CompileBindings="False"
+        Title="Управление библиотекой" Width="900" Height="600">
+    <Grid RowDefinitions="Auto, *, Auto" Margin="10">
+        
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBox Name="SearchTextBox" Watermark="Поиск по названию..." Width="200"/>
+            <ComboBox Name="AuthorFilter" Width="150" DisplayMemberBinding="{Binding LastName}"/>
+            <ComboBox Name="GenreFilter" Width="150" DisplayMemberBinding="{Binding Name}"/>
+            <Button Content="Поиск / Фильтр" Click="OnFilterClick_lebedev"/>
+            <Button Content="Сбросить" Click="OnResetClick_lebedev"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" Name="BooksDataGrid" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author.LastName}"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}"/>
+                <DataGridTextColumn Header="В наличии" Binding="{Binding QuantityInStock}"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+            <Button Content="Добавить книгу" Click="OnAddBookClick_lebedev"/>
+            <Button Content="Редактировать" Click="OnEditBookClick_lebedev"/>
+            <Button Content="Удалить книгу" Click="OnDeleteBookClick_lebedev" Background="Salmon"/>
+            
+            <Button Content="Авторы" Margin="50,0,0,0" Click="OnManageAuthorsClick_lebedev"/>
+            <Button Content="Жанры" Click="OnManageGenresClick_lebedev"/>
+        </StackPanel>
+    </Grid>
+</Window>

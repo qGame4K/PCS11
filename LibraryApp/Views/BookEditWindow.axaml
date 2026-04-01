@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibraryApp.Views.BookEditWindow"
+        x:CompileBindings="False"
+        Title="Книга" Width="400" Height="480">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBox Name="TitleBox" Watermark="Название"/>
+        <TextBox Name="YearBox" Watermark="Год издания"/>
+        <TextBox Name="ISBNBox" Watermark="ISBN"/>
+        <TextBox Name="QuantityBox" Watermark="Количество на складе"/>
+        
+        <ComboBox Name="AuthorCombo" PlaceholderText="Выберите автора" DisplayMemberBinding="{Binding LastName}" HorizontalAlignment="Stretch"/>
+        <ComboBox Name="GenreCombo" PlaceholderText="Выберите жанр" DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch"/>
+        
+        <TextBlock Name="ErrorText" Foreground="Red" TextWrapping="Wrap" Margin="0,5"/>
+
+        <Button Content="Сохранить" Click="OnSaveClick_lebedev" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+    </StackPanel>
+</Window>
